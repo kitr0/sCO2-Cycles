@@ -81,6 +81,16 @@ class CycleInputs:
     main_hx_temp_break_C: float = 600.0
     main_hx_temp_multiplier_above_break: float = 1.25
 
+    # Recuperator cost coefficient (Source [9] Eq. 10-11).
+    # Cost_rec = recuperator_cost_coeff * UA_rec^0.7544 * f_temp
+    # Lower this to model AM/printed recuperator cost reductions.
+    recuperator_cost_coeff: float = 49.45
+
+    # Optional override for compressor cost (USD, 2017). Use when the project
+    # bypasses the Source [9] IG-centrifugal correlation (e.g., in-house design
+    # machined from stainless stock). When None, the correlation is used.
+    compressor_cost_override_usd: float | None = None
+
     # Installed-cost (BEC-style) factors from Source [9] and report guidance.
     main_hx_install_material_frac: float = 0.08
     main_hx_install_labor_frac: float = 0.12
@@ -391,7 +401,7 @@ def calculate_component_costs(
         f_temp_rec = 1.0
     else:
         f_temp_rec = 1.0 + 0.02141 * (t_rec_hot_in_c - 550.0)
-    cost_rec_usd_2017 = 49.45 * (ua_rec_wk ** 0.7544) * f_temp_rec
+    cost_rec_usd_2017 = case.recuperator_cost_coeff * (ua_rec_wk ** 0.7544) * f_temp_rec
     if not (1.6e5 <= ua_rec_wk <= 2.15e8):
         notes.append(
             "Recuperator UA is outside Source [9] validity range "
@@ -431,16 +441,23 @@ def calculate_component_costs(
         notes.append(f"Direct air cooler UA could not be estimated from LMTD: {exc}")
 
     # -----------------------------
-    # Compressor (Source [9], Eq. 20, IG centrifugal only)
+    # Compressor (Source [9], Eq. 20, IG centrifugal) or user override
     # -----------------------------
     w_comp_mw = abs(float(compressor.P.val_SI)) / 1e6
-    cost_comp_usd_2017 = 1_230_000.0 * (w_comp_mw ** 0.3992)
-    comp_basis_txt = f"IG centrifugal: W_sh={w_comp_mw:.4f} MW"
-    if not (1.5 <= w_comp_mw <= 200.0):
-        notes.append(
-            "Compressor shaft power is outside Source [9] IG validity range "
-            "(1.5 to 200 MWsh)."
+    if case.compressor_cost_override_usd is not None:
+        cost_comp_usd_2017 = float(case.compressor_cost_override_usd)
+        comp_basis_txt = (
+            f"User override: W_sh={w_comp_mw:.4f} MW, "
+            f"cost={cost_comp_usd_2017:,.0f} USD"
         )
+    else:
+        cost_comp_usd_2017 = 1_230_000.0 * (w_comp_mw ** 0.3992)
+        comp_basis_txt = f"IG centrifugal: W_sh={w_comp_mw:.4f} MW"
+        if not (1.5 <= w_comp_mw <= 200.0):
+            notes.append(
+                "Compressor shaft power is outside Source [9] IG validity range "
+                "(1.5 to 200 MWsh)."
+            )
 
     # -----------------------------
     # Turbine (Source [9], Eq. 15/16 or Eq. 17/18)

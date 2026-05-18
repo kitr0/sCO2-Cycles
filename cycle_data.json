@@ -1,0 +1,53 @@
+{
+  "design_point": {
+    "target_net_power_kW": 10.0,
+    "p_high_bar": 240.0,
+    "p_low_bar": 85.0,
+    "t_comp_in_C": 35.0,
+    "t_turb_in_C": 550.0,
+    "eta_comp": 0.85,
+    "eta_turb": 0.9,
+    "recup_eff_max": 0.94,
+    "turbine_cost_model": "axial",
+    "hot_source_inlet_C": 600.0
+  },
+  "results": {
+    "m_dot_kg_s": 98.52706304846697,
+    "W_comp_shaft_W": 2611178.467665913,
+    "W_turb_shaft_W": 12611178.467665913,
+    "W_net_W": 10000000.0,
+    "Q_main_W": 28082279.00124147,
+    "Q_cool_W": 18082279.001241475,
+    "UA_recuperator_W_per_K": 828335.5545172892,
+    "T_turb_in_C": 550.0,
+    "T_rec_hot_in_C": 433.1205528547233,
+    "T_cool_co2_in_C": 84.1611223852567,
+    "T_cool_co2_out_C": 35.00000000000006,
+    "thermal_efficiency": 0.3560964549763898
+  },
+  "cost_defaults": {
+    "main_hx_lmtd_C": 22.0,
+    "main_hx_f_based_usd_per_wk": 3.0,
+    "main_hx_use_size_factor": true,
+    "main_hx_temp_break_C": 600.0,
+    "main_hx_temp_multiplier_above_break": 1.25,
+    "recuperator_cost_coeff": 49.45,
+    "compressor_cost_override_usd": null,
+    "cooler_air_inlet_C": 25.0,
+    "cooler_air_temp_rise_frac_of_co2_drop": 0.5,
+    "main_hx_install_material_frac": 0.08,
+    "main_hx_install_labor_frac": 0.12,
+    "recuperator_install_material_frac": 0.02,
+    "recuperator_install_labor_frac": 0.03,
+    "direct_air_cooler_install_material_frac": 0.08,
+    "direct_air_cooler_install_labor_frac": 0.12,
+    "compressor_install_material_frac": 0.08,
+    "compressor_install_labor_frac": 0.12,
+    "turbine_install_material_frac": 0.08,
+    "turbine_install_labor_frac": 0.12,
+    "valve_support_frac_of_turbomachinery": 0.1,
+    "piping_frac_of_total_cost_default": 0.1,
+    "piping_frac_of_total_cost_low": 0.05,
+    "piping_frac_of_total_cost_high": 0.2
+  }
+}
