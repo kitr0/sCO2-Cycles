@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# TESPy fluid property cache (regenerated on first run)
+.tespy_cache/
+
+# Office temporary lock files
+~$*
+
+# Claude Code session metadata (local only)
+.claude/
